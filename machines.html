@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine Components</title>
+
+
+<style>
+    body {
+        text-align: center;
+        background-color: #f0fff0;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    h1 {
+        color: #009933;
+        margin-top: 20px;
+    }
+
+    /* SLIDER CONTAINER */
+    .slider {
+        width: 95%;
+        max-width: 450px;
+        margin: auto;
+        position: relative;
+        overflow: hidden;
+        border-radius: 14px;
+    }
+
+    /* SLIDES */
+    .slides {
+        display: flex;
+        transition: transform 0.5s ease-in-out;
+    }
+
+    .slide {
+        min-width: 100%;
+        position: relative;
+    }
+
+    .slide img {
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+        border-radius: 12px;
+        cursor: pointer;
+    }
+
+    .caption {
+        margin-top: 12px;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    /* DOTS */
+    .dots {
+        display: flex;
+        justify-content: center;
+        margin-top: 15px;
+    }
+
+    .dot {
+        height: 14px;
+        width: 14px;
+        margin: 0 6px;
+        background-color: #bbb;
+        border-radius: 50%;
+        cursor: pointer;
+    }
+
+    .active-dot {
+        background-color: #009933;
+    }
+
+    /* BUTTON */
+    button {
+        margin: 25px;
+        padding: 12px 30px;
+        font-size: 17px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+    }
+
+    /* FULLSCREEN VIEW */
+    #popup {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.85);
+        justify-content: center;
+        align-items: center;
+    }
+
+    #popup img {
+        width: 95%;
+        max-width: 500px;
+        border-radius: 14px;
+    }
+</style>
+
+</head>
+
+<body>
+
+
+<h1>Machine Components</h1>
+
+<!-- SLIDER -->
+<div class="slider">
+    <div class="slides" id="slides">
+
+        <div class="slide">
+            <img src="https://i.postimg.cc/zfT7TPqc/Whats-App-Image-2025-11-28-at-14-06-19-e50980cf.jpg"
+                 onclick="openPopup(this.src)">
+            <div class="caption">Nut</div>
+        </div>
+
+        <div class="slide">
+            <img src="https://i.postimg.cc/FsqV8QzF/Whats-App-Image-2025-11-28-at-14-06-29-35b179e7.jpg"
+                 onclick="openPopup(this.src)">
+            <div class="caption">Screw & Nuts</div>
+        </div>
+
+    </div>
+</div>
+
+<!-- DOTS -->
+<div class="dots">
+    <span class="dot active-dot" onclick="moveToSlide(0)"></span>
+    <span class="dot" onclick="moveToSlide(1)"></span>
+</div>
+
+<!-- BACK BUTTON -->
+<button onclick="location.href='index.html'">Back to Home</button>
+
+<!-- FULLSCREEN POPUP -->
+<div id="popup" onclick="closePopup()">
+    <img id="popupImg">
+</div>
+
+<script>
+    let currentSlide = 0;
+
+    function moveToSlide(n) {
+        const slides = document.getElementById("slides");
+        const dots = document.querySelectorAll(".dot");
+
+        currentSlide = n;
+        slides.style.transform = "translateX(" + (-n * 100) + "%)";
+
+        dots.forEach(dot => dot.classList.remove("active-dot"));
+        dots[n].classList.add("active-dot");
+    }
+
+    function openPopup(imgSrc) {
+        document.getElementById("popupImg").src = imgSrc;
+        document.getElementById("popup").style.display = "flex";
+    }
+
+    function closePopup() {
+        document.getElementById("popup").style.display = "none";
+    }
+</script>
+```
+
+</body>
+</html>

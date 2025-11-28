@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Printing Products</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding-top: 120px;
+    min-height: 100vh;
+    background: url('your-image.jpg') no-repeat center center fixed;
+    background-size: cover;
+    position: relative;
+    overflow: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(270deg, rgba(51, 14, 138, 0.5), rgba(206, 20, 51, 0.5), rgba(56, 100, 170, 0.5), rgba(255,117,140,0.5));
+    background-size: 800% 800%;
+    animation: gradientAnimation 20s ease infinite;
+    z-index: 0;
+  }
+
+  @keyframes gradientAnimation {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+
+  /* ---- HEADER FIX ---- */
+  .header, h1, .menu-btn {
+    position: relative;
+    z-index: 1;
+  }
+
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0,123,255,0.9);
+    color: white;
+    padding: 25px 20px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 10;
+  }
+
+  /* -------- CIRCLE HELP BUTTON -------- */
+  .help-btn {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: white;
+    color: #007bff;
+    border: none;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .help-btn:hover {
+    background: #e3e3e3;
+    transform: scale(1.08);
+  }
+
+  h1 {
+    color: #fff;
+    font-size: 36px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    margin-bottom: 50px;
+  }
+
+  .menu-btn {
+    display: block;
+    margin: 20px auto;
+    padding: 20px 50px;
+    font-size: 20px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(135deg, #ff6ec4, #7873f5);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+    width: 280px;
+    font-weight: bold;
+  }
+
+  .menu-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+  }
+
+  @media(max-width: 400px) {
+    .header { font-size: 22px; padding: 20px; }
+    .menu-btn { width: 90%; padding: 15px 0; font-size: 18px; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  3D PRINTING PRODUCTS
+  <button class="help-btn" onclick="location.href='contacts.html'"><b>HELP</b></button>
+</div>
+
+<h1>Welcome</h1>
+
+<button class="menu-btn" onclick="location.href='keychains.html'">KEYCHAINS</button>
+<button class="menu-btn" onclick="location.href='gifts.html'">GIFTS ITEMS</button>
+<button class="menu-btn" onclick="location.href='photos.html'">PHOTOS AND FRAMES</button>
+<button class="menu-btn" onclick="location.href='machines.html'">MACHINE COMPONENTS</button>
+
+</body>
+</html>
